@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>CAAT – สำนักงานการบินพลเรือนแห่งประเทศไทย (ต้นแบบ)</title>
+<meta name="claude:search" content="ต้นแบบเว็บไซต์ CAAT สำนักงานการบินพลเรือนแห่งประเทศไทย คลิกได้ มีหน้าแรก การบินกับสิ่งแวดล้อม CORSIA SAF และแบบฟอร์มติดต่อที่กรอกได้จริง โทนสีน้ำเงินขาว เหมือนเว็บหน่วยงานรัฐ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2d5e;--blue:#14509a;--green:#5aa532;--bg:#f2f7fc;--card:#fff;--tx:#12294a;--mut:#5b6b82;--line:#dbe5f1;--soft:#e8f1fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1626;--card:#13233a;--tx:#e6eefb;--mut:#9db0c9;--line:#25395a;--soft:#183052}}
+:root[data-theme="dark"]{--bg:#0b1626;--card:#13233a;--tx:#e6eefb;--mut:#9db0c9;--line:#25395a;--soft:#183052}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 'Noto Sans Thai',Tahoma,sans-serif}
+a{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.top{background:var(--navy);color:#fff;font-size:13px}.top .wrap{display:flex;justify-content:space-between;gap:14px;padding:6px 18px}.top a{margin-left:16px;opacity:.9}
+header{background:var(--card);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0001}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.logo{font:italic 800 32px/1 'Noto Sans Thai',sans-serif;color:var(--blue);letter-spacing:1px}.logo small{display:block;font:500 8px/1.2 sans-serif;font-style:normal;letter-spacing:0}
+nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+nav>div{position:relative}nav a.n{display:block;padding:10px 12px;font-weight:500;border-bottom:3px solid transparent}
+nav a.n.on{color:var(--blue);border-color:var(--blue)}
+.dd{display:none;position:absolute;top:100%;left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:210px;padding:6px;box-shadow:0 8px 24px #0002}
+nav>div:hover .dd,nav>div:focus-within .dd{display:block}.dd a{display:block;padding:8px 12px;border-radius:8px}.dd a:hover{background:var(--soft)}
+.cta{background:var(--blue);color:#fff;border-radius:99px;padding:9px 18px;font-weight:700;border:0}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--tx)}
+.hero{position:relative;overflow:hidden;color:var(--navy);background:radial-gradient(ellipse at 20% 100%,#fff9 0,#fff0 40%),radial-gradient(ellipse at 75% 30%,#fff8 0,#fff0 35%),linear-gradient(180deg,#8fc1ec,#cfe5f8 70%,#eaf4fc)}
+.hero .wrap{position:relative;padding-top:42px;padding-bottom:52px;min-height:300px}.hero.s .wrap{min-height:170px;padding-top:30px;padding-bottom:30px}
+.hero h1{margin:0;font-size:clamp(28px,5vw,48px);line-height:1.2;border-left:5px solid var(--green);padding-left:14px;max-width:600px}
+.hero p{margin:8px 0 0 19px;max-width:560px;font-size:18px}.hero i{display:block;margin:8px 0 0 19px;font-size:18px}
+.hero svg.pl{position:absolute;right:2%;top:14%;width:min(46%,560px);opacity:.95;transform:rotate(-6deg);filter:drop-shadow(0 12px 14px #0003)}
+.hero.s svg.pl{width:min(32%,340px);top:4%}
+.sky{position:absolute;inset:auto 0 0 0;height:60px;background:linear-gradient(90deg,#fff0,#b9d3ec88 40%,#7ea8cf99);clip-path:polygon(0 70%,12% 55%,20% 62%,32% 30%,40% 60%,55% 40%,68% 58%,80% 25%,92% 50%,100% 35%,100% 100%,0 100%)}
+.search{display:flex;margin:20px 0 0 19px;max-width:560px;background:var(--card);border-radius:99px;box-shadow:0 4px 14px #0002;position:relative}
+.search input{flex:1;border:0;background:none;padding:13px 20px;font:inherit;color:var(--tx);outline:0;min-width:0}.search button{border:0;background:var(--navy);color:#fff;border-radius:99px;padding:0 26px;font-weight:700}
+.res{position:absolute;top:100%;left:10px;right:10px;background:var(--card);border-radius:12px;box-shadow:0 8px 24px #0003;margin-top:6px;overflow:hidden;z-index:5}.res a{display:block;padding:10px 16px}.res a:hover{background:var(--soft)}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:-34px auto 0;position:relative;z-index:2}
+.q{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:14px;box-shadow:0 4px 16px #0d2d5e1a;border:1px solid var(--line);text-align:left;color:var(--tx)}
+.q:hover,.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0d2d5e2a}.q,.card{transition:.15s}
+.ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px}.q b{display:block;line-height:1.25}.q small{color:var(--mut);font-size:12px}
+.sec{padding:30px 0}h2{font-size:22px;margin:0 0 14px;border-left:4px solid var(--blue);padding-left:10px}h2 a{float:right;font-size:14px;font-weight:500}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:2fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0d2d5e12}.card .b{padding:14px}
+.card .th{height:120px;display:grid;place-items:center;font-size:46px}
+.d{font-size:13px;color:var(--mut)}
+.promo{background:linear-gradient(135deg,var(--soft),#bcd9f3);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--navy)}.promo.dk{background:linear-gradient(135deg,#0d2d5e,#1a6b6b);color:#fff}
+.btn{display:inline-block;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);border-radius:99px;padding:7px 18px;font-weight:700;width:fit-content}.btn.f{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--tx);padding:9px 20px;border-radius:99px;font-weight:700}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:10px 14px}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 2px;color:var(--mut)}
+.side{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.sb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}.sb a{display:block;padding:10px 14px;border-radius:10px;font-weight:500}.sb a.on{background:var(--navy);color:#fff;font-weight:700}.sb a:hover:not(.on){background:var(--soft)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.box h3{margin:0 0 8px;font-size:22px}
+.form label{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}.form input,.form select,.form textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--tx)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}.form .e{border-color:#d33}.err{color:#d33;font-size:12px;min-height:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fh{background:var(--navy);color:#fff;padding:14px 20px;border-radius:14px 14px 0 0;font-weight:700;font-size:18px}.fb{background:var(--card);border:1px solid var(--line);border-radius:0 0 14px 14px;padding:18px}
+.ok{text-align:center;padding:20px}.ok .big{font-size:52px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ct .card .b p{margin:6px 0}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+footer{background:var(--navy);color:#fff;margin-top:30px;font-size:14px}footer .wrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap;padding:24px 18px}footer .logo{color:#fff}footer .sp{margin-left:auto;display:flex;gap:14px;font-size:12px;opacity:.9}
+.so{display:flex;gap:8px}.so span{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#12294a;color:#fff;padding:10px 20px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;border-radius:16px;max-width:520px;width:92%;background:var(--card);color:var(--tx);padding:24px}dialog::backdrop{background:#0008}
+[hidden]{display:none!important}
+@media(max-width:900px){.quick{grid-template-columns:1fr 1fr}.g3,.g2,.side,.ct,.row{grid-template-columns:1fr}.burger{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;margin:0;padding-bottom:10px}nav.open{display:flex}header .wrap{flex-wrap:wrap}.dd{position:static;display:block;box-shadow:none;border:0;padding-left:14px}.hero svg.pl{opacity:.35}.top a.h{display:none}footer .sp{margin-left:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="plane" viewBox="0 0 400 140"><path d="M20 70c0-9 50-12 140-12l100-44 24 3-52 46 70 2 26-16 18 2-14 20c8 3 8 7 0 10l14 20-18 2-26-16-70 2 52 46-24 3-100-44C70 82 20 79 20 70z" fill="#fff" stroke="#9db8d4" stroke-width="2"/><ellipse cx="200" cy="34" rx="22" ry="8" fill="#cbd9e8"/><ellipse cx="200" cy="106" rx="22" ry="8" fill="#cbd9e8"/><path d="M30 70h110" stroke="#1d5fae" stroke-width="3"/></symbol></svg>
+<div class="top"><div class="wrap"><span>🇹🇭 <a href="#home" data-lang="th">TH</a> | <a href="#home" data-lang="en" style="margin:0">EN</a></span><span><a class="h" data-soon>ค้นหา</a><a class="h" href="#faq">คำถามที่พบบ่อย</a><a href="#contact">ติดต่อเรา</a></span></div></div>
+<header><div class="wrap">
+<a class="logo" href="#home">CAAT<small>สำนักงานการบินพลเรือนแห่งประเทศไทย<br>The Civil Aviation Authority of Thailand</small></a>
+<button class="burger" id="bg" aria-label="เมนู">☰</button>
+<nav id="nav">
+<div><a class="n" data-n="home" href="#home">🏠 หน้าหลัก</a></div>
+<div><a class="n" data-n="env" href="#env">การบินกับสิ่งแวดล้อม ▾</a><div class="dd"><a href="#env">ภาพรวม</a><a href="#corsia">CORSIA</a><a href="#saf">SAF</a><a href="#projects">โครงการที่เกี่ยวข้อง</a><a href="#docs">เอกสารสำคัญ</a><a href="#news">ข่าวสาร</a><a href="#faq">FAQ และอภิธานศัพท์</a></div></div>
+<div><a class="n" data-soon>ข้อมูลและบริการ ▾</a></div><div><a class="n" data-soon>สถิติการบิน ▾</a></div><div><a class="n" data-soon>เกี่ยวกับ CAAT ▾</a></div>
+<a class="cta" href="#contact">✈ ติดต่อเรา</a></nav></div></header>
+
+<main>
+<!-- HOME -->
+<section data-p="home">
+<div class="hero"><div class="wrap"><svg class="pl"><use href="#plane"/></svg>
+<h1>สำนักงานการบินพลเรือน<br>แห่งประเทศไทย</h1><p>The Civil Aviation Authority of Thailand</p><i>“มุ่งสู่การบินที่ยั่งยืน เพื่ออนาคตที่ดีกว่า”</i>
+<form class="search" id="sf" autocomplete="off"><input id="sq" placeholder="ค้นหาข้อมูลที่ต้องการ…" aria-label="ค้นหา"><button>ค้นหา</button><div class="res" id="sr" hidden></div></form></div><div class="sky"></div></div>
+<div class="wrap"><div class="quick">
+<a class="q" href="#env"><span class="ic" style="background:#dff2d4">🌿</span><span><b>การบินกับสิ่งแวดล้อม</b><small>CORSIA • SAF</small></span></a>
+<a class="q" href="#docs"><span class="ic" style="background:#dbe9fb">📄</span><span><b>นโยบายและเอกสารสำคัญ</b><small>Policy &amp; Documents</small></span></a>
+<a class="q" data-soon><span class="ic" style="background:#e9defa">📊</span><span><b>สถิติการบิน</b><small>Statistics Dashboard</small></span></a>
+<a class="q" data-soon><span class="ic" style="background:#fde6cf">⏱</span><span><b>ติดตามความคืบหน้านโยบาย</b><small>Policy Tracker</small></span></a>
+<a class="q" href="#contact"><span class="ic" style="background:#d6f1f1">🎧</span><span><b>ติดต่อเรา</b><small>Contact Us</small></span></a></div>
+<div class="sec"><div class="grid g2"><div><h2>ข่าวสารและความเคลื่อนไหวล่าสุด <a href="#news">ดูทั้งหมด →</a></h2><div class="grid g3" id="hn"></div></div>
+<div class="promo"><h2 style="border:0;padding:0">สู่การบินที่ยั่งยืน</h2><span>CAAT มุ่งขับเคลื่อนการบินไทยสู่อนาคตที่เป็นมิตรต่อสิ่งแวดล้อม</span><a class="btn f" href="#overview">เรียนรู้เพิ่มเติม →</a></div></div></div></div>
+</section>
+
+<!-- ENV LANDING -->
+<section data-p="env" hidden>
+<div class="hero s"><div class="wrap"><svg class="pl"><use href="#plane"/></svg><h1>การบินกับสิ่งแวดล้อม</h1><p>Aviation and Environment</p><i>ก้าวสู่การบินที่ยั่งยืน เพื่ออนาคตที่ดีกว่า</i></div><div class="sky"></div></div>
+<div class="wrap sec">
+<div class="box" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:-50px;position:relative"><span class="ic" style="background:#dff2d4">🌿</span><span style="flex:1;min-width:220px">CAAT มุ่งมั่นในการลดการปล่อยก๊าซเรือนกระจกในภาคการบิน ผ่านมาตรการสำคัญ เช่น CORSIA และการส่งเสริมการใช้ SAF</span><a class="btn f" href="#overview">เกี่ยวกับนโยบายด้านสิ่งแวดล้อม ›</a></div>
+<div class="grid g3" style="margin-top:16px;grid-template-columns:repeat(3,1fr) 1.2fr">
+<a class="card" href="#corsia"><div class="th" style="background:linear-gradient(#9cc8ef,#e3f0fb)">✈️</div><div class="b"><b style="color:#4a9a28">🍃 CORSIA</b><br>กลไกความร่วมมือระดับโลกเพื่อชดเชยการปล่อยคาร์บอนจากการบิน<br><span class="btn" style="margin-top:8px">ข้อมูลเพิ่มเติม ›</span></div></a>
+<a class="card" href="#saf"><div class="th" style="background:linear-gradient(#cfe8c4,#eaf5e4)">🏭</div><div class="b"><b style="color:#4a9a28">💧 SAF</b><br>เชื้อเพลิงอากาศยานยั่งยืน เพื่อการบินที่เป็นมิตรต่อสิ่งแวดล้อม<br><span class="btn" style="margin-top:8px">ดูข้อมูลเพิ่มเติม ›</span></div></a>
+<a class="card" href="#projects"><div class="th" style="background:linear-gradient(#a8d4f5,#d7efd0)">🌍</div><div class="b"><b style="color:#4a9a28">🌱 โครงการที่เกี่ยวข้อง</b><br>โครงการและความร่วมมือการบินอย่างยั่งยืนในประเทศไทย<br><span class="btn" style="margin-top:8px">ดูข้อมูลเพิ่มเติม ›</span></div></a>
+<div class="card"><div class="b"><h2 style="font-size:18px">✈ ข่าวสารล่าสุด <a href="#news">ดูทั้งหมด ›</a></h2><div id="en"></div></div></div></div>
+<div class="grid g2" style="grid-template-columns:2fr 1fr;margin-top:20px"><div><div class="tabs" id="et"><button class="on" data-t="faq">❓ คำถามที่พบบ่อย (FAQ)</button><button data-t="gl">📖 อภิธานศัพท์ (Glossary)</button><button data-t="dc">📄 เอกสารที่เกี่ยวข้อง (Documents)</button></div><div id="ec"></div></div>
+<div class="promo dk"><h2 style="border:0;padding:0;color:#fff">มุ่งสู่การบินที่ยั่งยืน</h2><span>เพื่อสิ่งแวดล้อมที่ดีกว่าและอนาคตที่ยั่งยืนของประเทศไทย</span><a class="btn" href="#overview">เรียนรู้เพิ่มเติม ›</a></div></div></div>
+</section>
+
+<!-- SIDEBAR PAGES -->
+<section data-p="side" hidden>
+<div class="hero s"><div class="wrap"><svg class="pl"><use href="#plane"/></svg><h1>การบินกับสิ่งแวดล้อม</h1><p>ร่วมขับเคลื่อนการบินไทย สู่การเดินทางอย่างยั่งยืน</p></div><div class="sky"></div></div>
+<div class="wrap sec"><div class="side"><div class="sb" id="sb"></div><div id="pn"></div></div></div>
+</section>
+
+<!-- CONTACT -->
+<section data-p="contact" hidden>
+<div class="hero s"><div class="wrap"><svg class="pl"><use href="#plane"/></svg><h1>ติดต่อหน่วยงานตามเรื่องที่ต้องการสอบถาม</h1><p>เลือกหัวข้อที่สนใจ เพื่อค้นหาหน่วยงานที่รับผิดชอบ พร้อมช่องทางการติดต่อ</p></div><div class="sky"></div></div>
+<div class="wrap sec"><div class="tabs" id="ct"><button data-c="corsia" class="on">🍃 CORSIA</button><button data-c="saf">⛽ SAF</button><button data-c="sap">📋 State Action Plan</button></div>
+<div class="grid" style="grid-template-columns:1.9fr 1fr;align-items:start" id="cg"><div><div class="ct" id="cc"></div>
+<div class="faq" style="margin-top:20px"><h2>❓ คำถามที่พบบ่อย (FAQ)</h2><div id="cf"></div></div></div>
+<div><div class="fh">✈ แบบฟอร์มติดต่อ</div><div class="fb" id="fb"></div></div></div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#home">CAAT</a><span>📍 เลขที่ 333/105 อาคารหลักสี่ทาวเวอร์ ชั้น 6<br>ถ.วิภาวดีรังสิต แขวงจอมพล เขตจตุจักร กรุงเทพฯ 10900</span><span>📞 0 2271 8888<br>✉ info@caat.or.th</span><span class="so"><span>f</span><span>▶</span><span>in</span><span>𝕏</span></span><span class="sp"><a data-soon>นโยบายความเป็นส่วนตัว</a><a data-soon>ข้อกำหนดการใช้เว็บไซต์</a><a data-soon>แผนผังเว็บไซต์</a></span></div></footer>
+<div id="toast"></div>
+<dialog id="dlg"><h3 id="dt" style="margin-top:0"></h3><div class="d" id="dd"></div><p id="db"></p><button class="btn f" onclick="dlg.close()">ปิด</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NEWS=[{d:"20 พ.ย. 2568",t:"CAAT ร่วมมือกับ 8 สายการบิน เดินหน้าสนับสนุนการใช้ SAF",e:"🌍",b:"CAAT ลงนามความร่วมมือกับ 8 สายการบินเพื่อผลักดันการใช้เชื้อเพลิงอากาศยานยั่งยืน (SAF) ในเที่ยวบินของไทย"},{d:"11 พ.ย. 2568",t:"Workshop ศึกษาความเป็นไปได้ในการพัฒนา SAF",e:"✈️",b:"การประชุมเชิงปฏิบัติการร่วมกับผู้มีส่วนได้ส่วนเสีย เพื่อศึกษาความเป็นไปได้ด้านห่วงโซ่อุปทาน SAF"},{d:"5 พ.ย. 2568",t:"เผยแพร่รายงานสถิติการขนส่งทางอากาศ ไตรมาส 3 ปี 2569",e:"📊",b:"รายงานสถิติผู้โดยสารและสินค้าทางอากาศประจำไตรมาส 3 พร้อมให้ดาวน์โหลดแล้ว"}];
+const DOCS=["State Action Plan (ฉบับปี 2018)","รายงานความคืบหน้า SAF","รายงานสถิติการบิน ไตรมาส 3/2568"];
+const FAQ=[["CORSIA คืออะไร?","แผนชดเชยและลดคาร์บอนสำหรับการบินระหว่างประเทศ ภายใต้ ICAO"],["SAF คืออะไร และมีความสำคัญอย่างไร?","เชื้อเพลิงอากาศยานยั่งยืน ช่วยลดการปล่อยก๊าซเรือนกระจกตลอดวงจรชีวิตเมื่อเทียบกับเชื้อเพลิงฟอสซิล"],["สามารถติดตามความคืบหน้าของนโยบายได้จากที่ไหน?","ติดตามได้ที่เมนู Policy Tracker และหน้าข่าวสารของ CAAT"]];
+const GL=[["ICAO","องค์การการบินพลเรือนระหว่างประเทศ"],["CORSIA","Carbon Offsetting and Reduction Scheme for International Aviation"],["SAF","Sustainable Aviation Fuel"]];
+const PAGES={overview:["ภาพรวม","ภาพรวมการลดก๊าซเรือนกระจกในภาคการบิน","CAAT มุ่งมั่นในการลดการปล่อยก๊าซเรือนกระจกจากการบิน ผ่านมาตรการต่าง ๆ อาทิ CORSIA และการส่งเสริมการใช้ SAF เพื่อให้การบินไทยเติบโตอย่างยั่งยืน"],corsia:["CORSIA","CORSIA","มาตรการลดการปล่อยก๊าซเรือนกระจกจากการบินระหว่างประเทศ ภายใต้ ICAO สายการบินต้องติดตาม รายงาน และตรวจสอบปริมาณการปล่อยก๊าซ (MRV) และชดเชยส่วนที่เกินระดับฐาน"],saf:["SAF","SAF – เชื้อเพลิงอากาศยานยั่งยืน","เชื้อเพลิงที่ผลิตจากวัตถุดิบหมุนเวียน เช่น น้ำมันปรุงอาหารใช้แล้ว ช่วยลดการปล่อยคาร์บอนได้อย่างมีนัยสำคัญ CAAT ทำงานร่วมกับสายการบินและภาคเอกชน"],projects:["โครงการที่เกี่ยวข้อง","โครงการที่เกี่ยวข้อง","โครงการและความร่วมมือการบินอย่างยั่งยืนในประเทศไทย รวมถึงการศึกษาความเป็นไปได้ด้าน SAF และการพัฒนาระบบ MRV"],docs:["เอกสารสำคัญ","เอกสารสำคัญ",""],news:["ข่าวสาร","ข่าวสาร",""],faq:["FAQ และอภิธานศัพท์","คำถามที่พบบ่อย และอภิธานศัพท์",""]};
+const ICO={overview:"🌐",corsia:"🍃",saf:"💧",projects:"🌱",docs:"📄",news:"📰",faq:"❓"};
+const faqH=()=>FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+const newsH=()=>NEWS.map((n,i)=>`<div class="li"><span style="font-size:30px">${n.e}</span><a href="#" data-nw="${i}"><span class="d">📅 ${n.d}</span><br><b>${n.t}</b></a></div>`).join("");
+const docsH=()=>DOCS.map((d,i)=>`<div class="li"><span>📕</span><a href="#" data-dc="${i}" style="flex:1">${d}</a><span class="btn">ดาวน์โหลด</span></div>`).join("");
+$("#hn").innerHTML=NEWS.map((n,i)=>`<a class="card" href="#" data-nw="${i}"><div class="th" style="background:linear-gradient(#a9d3f3,#e6f2fc)">${n.e}</div><div class="b"><span class="d">📅 ${n.d}</span><br>${n.t}</div></a>`).join("");
+$("#en").innerHTML=newsH();
+function tabEnv(t){$$("#et button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));$("#ec").innerHTML=t=="faq"?`<div class="faq">${faqH()}</div>`:t=="gl"?`<div class="box">${GL.map(g=>`<div class="li"><b style="min-width:80px">${g[0]}</b><span>${g[1]}</span></div>`).join("")}</div>`:`<div class="box">${docsH()}</div>`}
+$("#et").onclick=e=>{if(e.target.dataset.t)tabEnv(e.target.dataset.t)};tabEnv("faq");
+function side(k){const p=PAGES[k];$("#sb").innerHTML=Object.keys(PAGES).map(x=>`<a href="#${x}" class="${x==k?"on":""}">${ICO[x]} ${PAGES[x][0]}</a>`).join("");
+let extra=k=="docs"?docsH():k=="news"?newsH():k=="faq"?`<div class="faq">${faqH()}</div><h3 style="margin-top:20px">อภิธานศัพท์</h3>${GL.map(g=>`<div class="li"><b style="min-width:80px">${g[0]}</b><span>${g[1]}</span></div>`).join("")}`:`<a class="btn f" href="#contact" style="margin-top:12px">สอบถามเพิ่มเติม →</a>`;
+$("#pn").innerHTML=`<div class="box"><h3>${p[1]}</h3><p>${p[2]}</p>${extra}</div>`+(k=="overview"?`<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:16px"><a class="card" href="#corsia"><div class="b"><b>🍃 CORSIA</b><br>มาตรการลดการปล่อยก๊าซเรือนกระจกระหว่างประเทศ<br><span class="btn" style="margin-top:8px">ดูรายละเอียด →</span></div></a><a class="card" href="#saf"><div class="b"><b>💧 SAF</b><br>เชื้อเพลิงจากชีวภาพเพื่อการบินที่เป็นมิตรต่อสิ่งแวดล้อม<br><span class="btn" style="margin-top:8px">ดูรายละเอียด →</span></div></a></div>`:"")}
+/* contact */
+const CT={corsia:{n:"CORSIA",ic:"🍃",d:"มาตรการลดการปล่อยก๊าซเรือนกระจกจากการบินภายใต้โครงการ CORSIA ของ ICAO",m:"corsia@caat.or.th"},saf:{n:"SAF",ic:"💧",d:"เชื้อเพลิงอากาศยานยั่งยืน เพื่อการบินที่เป็นมิตรต่อสิ่งแวดล้อม",m:"saf@caat.or.th"},sap:{n:"State Action Plan",ic:"📋",d:"แผนปฏิบัติการของรัฐว่าด้วยการลดการปล่อยก๊าซเรือนกระจกจากการบินระหว่างประเทศ",m:"sap@caat.or.th"}};
+function ctab(k){$$("#ct button").forEach(b=>b.classList.toggle("on",b.dataset.c==k));const sel=k=="saf"?["saf"]:[k=="sap"?"sap":"corsia"];
+$("#cc").innerHTML=["corsia","saf"].map(x=>{const c=CT[k=="sap"&&x=="corsia"?"sap":x]; const on=(k=="sap"?x=="corsia":x==k);return `<div class="card" style="${on?"outline:2px solid var(--blue)":""}"><div class="b"><h3 style="margin:0">${c.ic} ${c.n}</h3><p class="d">${c.d}</p><p><b>หน่วยงานผู้รับผิดชอบ</b><br>สำนักงานนโยบายและแผนการบินพลเรือน</p><p>👤 ผู้ประสานงาน: -</p><p>📞 0 2271 8888 ต่อ -</p><p>✉ <a href="mailto:${c.m}" style="color:var(--blue)">${c.m}</a></p><a class="btn" href="#overview">ดูข้อมูลเพิ่มเติม ›</a></div></div>`}).join("");
+$("#fs")&&($("#fs").value=k=="sap"?"State Action Plan":CT[k].n)}
+$("#ct").onclick=e=>{if(e.target.dataset.c)ctab(e.target.dataset.c)};
+$("#cf").innerHTML=faqH();
+function formH(){$("#fb").innerHTML=`<form class="form" id="f" novalidate><p class="d" style="margin:0">หากต้องการสอบถามข้อมูลเพิ่มเติม กรุณากรอกแบบฟอร์มด้านล่าง เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด</p><div class="row"><div><label>ชื่อผู้ติดต่อ *</label><input name="n" placeholder="กรุณากรอกชื่อของคุณ"><div class="err"></div></div><div><label>อีเมล *</label><input name="e" type="email" placeholder="your@email.com"><div class="err"></div></div></div><label>หัวข้อที่ต้องการสอบถาม *</label><select name="s" id="fs"><option value="">เลือกหัวข้อ</option><option>CORSIA</option><option>SAF</option><option>State Action Plan</option><option>อื่น ๆ</option></select><div class="err"></div><label>รายละเอียด *</label><textarea name="d" rows="4" placeholder="กรุณาระบุรายละเอียดที่ต้องการสอบถาม…"></textarea><div class="err"></div><label>📎 แนบไฟล์ (ถ้ามี) — ไม่เกิน 2 MB</label><input type="file" name="a" id="ff"><div class="err"></div><button class="cta" style="width:100%;margin-top:10px;padding:12px;border-radius:10px">✈ ส่งคำถาม</button></form>`;
+$("#f").onsubmit=sub}
+function sub(e){e.preventDefault();const f=e.target,v=n=>f[n].value.trim();let ok=true;
+const chk=(n,bad,m)=>{const el=f[n],er=el.nextElementSibling;el.classList.toggle("e",bad);er.textContent=bad?m:"";if(bad)ok=false};
+chk("n",v("n").length<2,"กรุณากรอกชื่อ");chk("e",!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("e")),"รูปแบบอีเมลไม่ถูกต้อง");chk("s",!v("s"),"กรุณาเลือกหัวข้อ");chk("d",v("d").length<10,"กรุณาระบุรายละเอียดอย่างน้อย 10 ตัวอักษร");
+const fl=f.a.files[0];chk("a",fl&&fl.size>2097152,"ไฟล์ใหญ่เกิน 2 MB");if(!ok)return;
+const ref="CAAT-"+Date.now().toString().slice(-6),rec={ref,name:v("n"),email:v("e"),subject:v("s"),detail:v("d"),file:fl?fl.name:"",at:new Date().toISOString()};
+try{const a=JSON.parse(localStorage.getItem("caat_q")||"[]");a.push(rec);localStorage.setItem("caat_q",JSON.stringify(a))}catch(x){}
+$("#fb").innerHTML=`<div class="ok"><div class="big">✅</div><h3>ส่งคำถามเรียบร้อยแล้ว</h3><p>หมายเลขอ้างอิง <b>${ref}</b><br>เจ้าหน้าที่จะติดต่อกลับที่ ${rec.email}</p><button class="btn f" id="nf">ส่งคำถามใหม่</button></div>`;$("#nf").onclick=()=>{formH();ctab(cur)};toast("ส่งคำถามสำเร็จ")}
+let cur="corsia";formH();ctab("corsia");
+/* helpers */
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2200)}
+document.addEventListener("click",e=>{const a=e.target.closest("a,button,.q");if(!a)return;
+if(a.dataset.soon!==undefined){e.preventDefault();toast("หน้านี้ยังไม่รวมในต้นแบบ")}
+if(a.dataset.nw){e.preventDefault();const n=NEWS[a.dataset.nw];$("#dt").textContent=n.t;$("#dd").textContent="📅 "+n.d;$("#db").textContent=n.b;dlg.showModal()}
+if(a.dataset.dc){e.preventDefault();toast("ดาวน์โหลด: "+DOCS[a.dataset.dc]+" (ตัวอย่าง)")}
+if(a.dataset.lang){e.preventDefault();toast(a.dataset.lang=="en"?"English version not in prototype":"ภาษาไทย")}
+if(a.getAttribute("href")==="#"&&!a.dataset.nw)e.preventDefault();
+$("#nav").classList.remove("open")});
+$("#bg").onclick=()=>$("#nav").classList.toggle("open");
+/* search */
+const IDX=[["ภาพรวมการบินกับสิ่งแวดล้อม","env"],["CORSIA มาตรการชดเชยคาร์บอน","corsia"],["SAF เชื้อเพลิงอากาศยานยั่งยืน","saf"],["โครงการที่เกี่ยวข้อง","projects"],["เอกสารสำคัญ นโยบาย","docs"],["ข่าวสาร","news"],["คำถามที่พบบ่อย FAQ อภิธานศัพท์","faq"],["ติดต่อเรา แบบฟอร์ม","contact"]];
+$("#sq").oninput=function(){const q=this.value.trim().toLowerCase(),r=$("#sr");if(!q){r.hidden=true;return}const m=IDX.filter(i=>i[0].toLowerCase().includes(q));r.innerHTML=m.length?m.map(i=>`<a href="#${i[1]}">🔎 ${i[0]}</a>`).join(""):'<a style="color:var(--mut)">ไม่พบข้อมูล</a>';r.hidden=false};
+$("#sf").onsubmit=e=>{e.preventDefault();const f=$("#sr a[href]");if(f)location.hash=f.getAttribute("href")};
+/* router (hash = browser back works) */
+function route(){let h=location.hash.slice(1)||"home";if(PAGES[h]){side(h);var p="side"}else p=["home","env","contact"].includes(h)?h:"home";
+$$("[data-p]").forEach(s=>s.hidden=s.dataset.p!=p);
+$$("nav a.n").forEach(a=>a.classList.toggle("on",a.dataset.n==(p=="home"?"home":p=="contact"?"":"env")));
+$$(".cta").forEach(c=>c.style.outline=p=="contact"?"3px solid #5aa53288":"");
+if(p=="contact"){const k=h=="contact"?cur:cur;ctab(k)}scrollTo(0,0);$("#sr").hidden=true}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
